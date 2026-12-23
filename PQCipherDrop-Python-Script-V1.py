@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-cipherdrop.py — post-quantum file encryption / decryption + signing.
+PQCipherDrop.py — post-quantum file encryption / decryption + signing.
 
 Encrypt, decrypt and verify files with cryptography that resists quantum
 attack. Each file is sealed with a hybrid of post-quantum primitives:
