@@ -15,8 +15,8 @@ ML-DSA proves who sealed it.
 
 Commands
     keygen   generate an identity (ML-KEM + ML-DSA key pair) -> .key / .pub files
-    encrypt  seal a file for a recipient, signed by you       -> .cdrop file
-    decrypt  verify the signature, then decrypt a .cdrop file -> original file
+    encrypt  seal a file for a recipient, signed by you       -> .pqcdrop file
+    decrypt  verify the signature, then decrypt a .pqcdrop file -> original file
 
 Keys are just files you keep (.key = private, keep secret) or share (.pub).
 
@@ -228,8 +228,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--out", dest="outfile", required=True, help="output .cdrop file")
     e.set_defaults(func=cmd_encrypt)
 
-    d = sub.add_parser("decrypt", help="verify + decrypt a .cdrop file")
-    d.add_argument("--in", dest="infile", required=True, help=".cdrop file to open")
+    d = sub.add_parser("decrypt", help="verify + decrypt a .pqcdrop file")
+    d.add_argument("--in", dest="infile", required=True, help=".pqcdrop file to open")
     d.add_argument("--key", required=True, help="your .key file (to decrypt with)")
     d.add_argument("--from", required=True, help="sender's .pub key file (to verify)")
     d.add_argument("--out", dest="outfile", required=True, help="output (recovered) file")
