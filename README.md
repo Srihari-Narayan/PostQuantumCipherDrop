@@ -40,11 +40,11 @@ python PQCipherDrop.py keygen --name bob
 
 # 2. Bob encrypts a file for Alice, signed with Bob's key
 python PQCipherDrop.py encrypt \
-    --in secret.txt --to alice.pub --sign bob.key --out secret.cdrop
+    --in secret.txt --to alice.pub --sign bob.key --out secret.pqcdrop
 
 # 3. Alice verifies it came from Bob, then decrypts it
 python PQCipherDrop.py decrypt \
-    --in secret.cdrop --key alice.key --from bob.pub --out secret.txt
+    --in secret.pqcdrop --key alice.key --from bob.pub --out secret.txt
 ```
 
 ### Security levels
